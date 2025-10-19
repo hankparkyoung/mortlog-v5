@@ -1,0 +1,36 @@
+services:
+  frontend:
+    build: ./ml5-app
+    ports:
+      - "5173:5173"
+    depends_on:
+      - web
+    volumes:
+      - ./ml5-app:/app
+    command: npm run dev
+  web:
+    build: ./ml5-server
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://postgres:password@db:5432/ml5-db
+    volumes:
+      - ./ml5-server:/app
+    command: npm run dev
+
+  db:
+    image: postgres:16
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: ml5-db
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:

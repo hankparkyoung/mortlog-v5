@@ -1,0 +1,9 @@
+.env
+.env.*
+.vscode/ # VS Code settings
+
+ml5-app/node_modules/
+ml5-server/node_modules/
+ml5-server/dist/
+ml5-server/db-data/
+data/
